@@ -5,10 +5,21 @@ define('BASE_PATH', dirname(__DIR__));
 
 require BASE_PATH . '/app/Core/Autoload.php';
 require BASE_PATH . '/app/Helpers/functions.php';
+date_default_timezone_set((require BASE_PATH . '/config/app.php')['timezone']);
 
 use App\Core\Router;
 
-$scriptDirectory = str_replace('\\\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+$secureCookie = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+session_set_cookie_params([
+    'httponly' => true,
+    'secure' => $secureCookie,
+    'samesite' => 'Lax',
+]);
+session_start();
+
+$scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
 $baseUrl = rtrim($scriptDirectory, '/.');
 define('BASE_URL', $baseUrl === '' ? '' : $baseUrl);
 
