@@ -26,8 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.querySelectorAll('[data-edition-selector]').forEach((selector) => {
-        const tabs = [...selector.querySelectorAll('[data-edition-tab]')];
+    const initializeTabs = (selector, tabSelector) => {
+        const tabs = [...selector.querySelectorAll(tabSelector)];
         const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
 
         if (tabs.length === 0 || panels.some((panel) => !panel)) {
@@ -66,5 +66,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         activate(0);
+    };
+
+    document.querySelectorAll('[data-edition-selector]').forEach((selector) => {
+        initializeTabs(selector, '[data-edition-tab]');
+    });
+    document.querySelectorAll('[data-phase-selector]').forEach((selector) => {
+        initializeTabs(selector, '[data-phase-tab]');
     });
 });
