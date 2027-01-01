@@ -9,6 +9,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    document.querySelectorAll('.language-switcher select').forEach((select) => {
+        select.addEventListener('change', () => {
+            if (select.form.requestSubmit) {
+                select.form.requestSubmit();
+            } else {
+                select.form.submit();
+            }
+        });
+    });
+
     document.querySelectorAll('[data-standings-toggle]').forEach((button) => {
         const table = document.getElementById(button.getAttribute('aria-controls'));
         if (!table) {
@@ -22,7 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 column.hidden = !showDetails;
             });
             button.setAttribute('aria-expanded', String(showDetails));
-            button.textContent = showDetails ? 'Ver menos' : 'Ver más';
+            button.textContent = showDetails
+                ? button.getAttribute('data-show-less')
+                : button.getAttribute('data-show-more');
         });
     });
 

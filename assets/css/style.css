@@ -8,7 +8,10 @@ a{color:inherit;text-decoration:none}
 .site-header{height:86px;padding:0 clamp(22px,6vw,92px);display:flex;align-items:center;justify-content:space-between;background:var(--navy);border-bottom:2px solid var(--turquoise);color:white;position:relative;z-index:10}
 .brand,.footer-brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:38px;letter-spacing:-2px}
 .brand span,.footer-brand span{color:var(--turquoise)}
-.main-nav{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}
+.brand-logo{display:block;width:clamp(110px,13vw,160px);height:68px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+.main-nav{display:flex;align-items:center;gap:clamp(18px,3vw,42px);margin-left:auto}
+.language-switcher{display:flex;align-items:center;margin-left:clamp(18px,3vw,42px)}
+.language-switcher select{min-height:36px;max-width:174px;padding:0 8px;border:1px solid #33434e;border-radius:5px;background:#101920;color:white;font:600 11px 'DM Sans',Arial,sans-serif}
 .nav-link{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#e8ece8;transition:color .2s}
 .nav-link:hover,.dropdown-menu a:hover{color:var(--turquoise)}
 .nav-dropdown{position:relative;padding:28px 0}
@@ -16,7 +19,7 @@ a{color:inherit;text-decoration:none}
 .nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:grid}
 .dropdown-menu a{padding:10px 12px;color:#fff;font-size:12px;font-weight:700}
 .menu-toggle{display:none;background:none;border:0;color:white}
-.hero{min-height:620px;background:linear-gradient(90deg,#080d12 0%,#080d12e8 43%,#080d1250 100%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:80px clamp(22px,10vw,150px);border-bottom:4px solid var(--turquoise);color:white}
+.hero{min-height:620px;background-image:linear-gradient(90deg,#080d12 0%,#080d12e8 43%,#080d1250 100%),var(--hero-image,url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85'));background-position:center;background-size:cover;display:flex;align-items:center;padding:80px clamp(22px,10vw,150px);border-bottom:4px solid var(--turquoise);color:white}
 .hero-content{max-width:760px}
 .eyebrow{font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--turquoise-dark);margin:0 0 18px}
 .hero h1,.page-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(58px,9vw,112px);line-height:.88;letter-spacing:-2px;margin:0 0 25px;font-weight:900}
@@ -37,6 +40,7 @@ a{color:inherit;text-decoration:none}
 .category-card span{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800}
 .category-card b{color:var(--turquoise)}
 .page-hero{background:var(--navy);border-bottom:4px solid var(--turquoise);color:white;padding:100px clamp(22px,8vw,120px)}
+.page-hero--image{background-image:linear-gradient(90deg,#080d12f2 0%,#080d12d9 52%,#080d1270 100%),var(--page-hero-image,linear-gradient(135deg,#080d12,#10242a));background-position:center;background-size:cover}
 .page-hero.compact{padding-top:75px;padding-bottom:75px}
 .page-hero h1{font-size:clamp(52px,7vw,86px);margin-bottom:16px}
 .page-hero>p:last-child{color:#c6d0d2;max-width:620px;line-height:1.6}
@@ -148,6 +152,8 @@ a{color:inherit;text-decoration:none}
 .champion-year{color:var(--muted);font-size:12px;font-weight:700}
 @media(max-width:760px){
  .site-header{height:72px}.menu-toggle{display:flex;flex-direction:column;gap:5px}.menu-toggle span:not(.sr-only){width:23px;height:2px;background:white}
+ .brand-logo{width:100px;height:54px}
+ .language-switcher select{max-width:142px;padding:0 5px;font-size:10px}
  .main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:18px 24px 25px;align-items:stretch;flex-direction:column;gap:8px}
  .main-nav.is-open{display:flex}.nav-dropdown{padding:8px 0}.dropdown-menu{position:static;box-shadow:none;margin-top:8px;width:100%}
  .nav-dropdown:hover .dropdown-menu{display:grid}.nav-link{display:block;padding:9px 0}
